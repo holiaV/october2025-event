@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ハロウィンイベント</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #2b1a1a;
+      padding: 2em;
+      line-height: 1.8;
+      color: #f2e6d9;
+    }
+    .main-title {
+      font-size: 2em;
+      color: #ff6f00;
+      margin: 0;
+      text-shadow: 2px 2px 6px #4b0000;
+    }
+    .sub-title {
+      font-size: 1.2em;
+      color: #d17eff;
+      margin: 0 0 1.5em 0;
+    }
+    .section {
+      margin-bottom: 2em;
+      padding: 1em;
+      background-color: #3a1f3a; 
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.5);
+    }
+    h2 {
+      color: #ff9f1c;
+      border-bottom: 2px solid #aa5500;
+      padding-bottom: 0.3em;
+    }
+    ul {
+      list-style-type: square;
+      padding-left: 1.5em;
+    }
+    table {
+      border-collapse: collapse;
+      margin: 1em 0;
+      width: 100%;
+      max-width: 700px;
+    }
+    th, td {
+      border: 1px solid #aa5500;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #551a00;
+    }
+    .note {
+      font-style: italic;
+      color: #ffb84d;
+      margin-top: 0.5em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="main-title">★ハロウィンイベント</h1>
+  <h2 class="sub-title">～誰とも被らずホラーなコスプレを～</h2>
+
+  <div class="section">
+    <h2>◆ 目的 ⭐</h2>
+    <ul>
+    <li>用意された９種類のジャンルから誰とも被らないコスチュームを作ってFCメンバーを驚かせましょう<br>
+    <img src="ドルフィン・カフ.png" alt="ドルフィン・カフ" style="width:75px; margin-top: 0.5em;">
+    </li>
+  </div>
+
+  <div class="section">
+    <h2>◆ 参加資格 ✋</h2>
+    <ul>
+      <li>ミラージュプリズム解放済み</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>◆ 勝利条件 👑</h2>
+    <ul>
+      <li>最もスコアを稼いだチームが勝利となります。</li>
+      <li>スコアの基準は後述します。</li>
+    </ul>
+  </div>
+  
+  <div class="section">
+    <h2>◆ ミラプリテーマ👚</h2>
+    <ol>
+      今回のテーマは<br>
+        <div style="font-size: 2.5em; color: #3498db; font-weight: bold; text-shadow: 2px 2px 4px #333; animation: pop 1.5s ease-in-out infinite alternate;">
+           用意した３つのコスチュームの中で一番のお気に入り
+        </div>
+      です。<br>
+      「用意した３つのコスチューム」についての詳細は後述します。<br>
+      こちらは被っていようが被っていまいが気にせずに、己が用意した中で一番の自信作を選んで下さい。<br>
+      いつものことではありますが出来とか云々ではなく、投票者の好みで投票して下さい。<br>
+      評価項目<br>
+      ✦「ホラー感(怖さ)がある」<br>
+      　シンプルにハロウィンらしく「怖さ」に着目した評価。<br>
+      　「うわっ！怖っ！」って感じでもいいし「ええやん怖いやん」ぐらいでもいい。<br>
+      ✦「ビジュが好み(カッコいい・可愛い)」<br>
+      　投票者の好みに刺さるかどうかの評価。<br>
+      　種族が好みとかモチーフが好みとか、色使いが好みとかそんなんで全然OK。<br>
+      ✦「ユニーク(個性的)さ」<br>
+      　発想の柔軟さや各パーツの個性的な使い方をしているかどうかの評価<br>
+      　多分一番難しいと思う。難しく考えすぎないで。(矛盾)<br>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2>◆ 賞金 💰</h2>
+    <label for="totalPrize">賞金総額（ギル）※個人戦非対応:</label>
+    <input type="number" id="totalPrize" value="2000000" style="width: 150px;">
+    <label for="participantCount">参加人数:</label>
+    <select id="participantCount">
+      <option value="4">4名</option>
+      <option value="5">5名</option>
+      <option value="6">6名</option>
+      <option value="7">7名</option>
+      <option value="8">8名</option>
+      <option value="9">9名</option>
+      <option value="10">10名</option>
+      <option value="11">11名</option>
+      <option value="12">12名</option>
+    </select>
+    <button onclick="calculatePrize()">計算</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>勝者</th>
+          <th>それ以外</th>
+          <th>優勝チーム賞金</th>
+          <th>参加賞</th>
+        </tr>
+      </thead>
+      <tbody id="resultBody"></tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>◆ チーム分け 🧑‍🤝‍🧑</h2>
+    <p><strong>ダイスで完全ランダム</strong><br>
+    「/random」コマンドで出た数値の昇順で決定する。<br>
+    例：900 800 700 600 → 900＆800チーム、700＆600チーム</p>
+
+    <p><strong>参加人数が素数になったら？</strong><br>
+    今回は参加人数が素数になった場合、チーム戦を辞めて個人戦に切り替えます。<br><br>
+    個人戦になった場合、1位、2位、3位に賞金を、それ以外の方に参加賞を。という形に切り替えます。
+
+    <p><strong>参加者人数とチーム構成：</strong><br>
+      4名：2 vs 2<br>
+      5名：1 vs 1 vs 1 vs 1 vs 1<br>
+      6名：2 vs 2 vs 2<br>
+      7名：1 vs 1 vs 1 vs 1 vs 1 vs 1 vs 1<br>
+      8名：2 vs 2 vs 2 vs 2<br>
+      9名：3 vs 3 vs 3<br>
+      10名：2 vs 2 vs 2 vs 2 vs 2<br>
+      11名：1 vs 1 vs 1 vs 1 vs 1 vs 1 vs 1 vs 1 vs 1 vs 1 vs 1</span><br>
+      12名：2 vs 2 vs 2 vs 2 vs 2 vs 2</p>
+  </div>
+  
+  <div class="section">
+    <h2>◆ ゲームの流れ🔄</h2>
+    <ul>
+      <li>
+          参加者は事前に下記の９ジャンルの中から３つ選択し、３種類のミラプリを用意する。<br>
+          用意したミラプリ３つの発表順番を決める。<br>
+          イベント当日、決めた３つの順番通りにミラプリを発表する。<br>
+          発表タイミングでの被り状況や全体を通しての被り状況に応じてスコアを付与。<br>
+          チームメンバーとのスコアを合算し最もスコアが高いチームが優勝！
+      </li>
+      <li>
+           段取り<br>
+          【集合】<br>
+          　↓<br>
+          【チーム分け】<br>
+          　↓<br>
+          【第一発表】<br>
+          　↓<br>
+          【髪型・メイク変更(必要な方のみ)】<br>
+          　↓<br>
+          【第二発表】<br>
+          　↓<br>
+          【髪型・メイク変更(必要な方のみ)】<br>
+          　↓<br>
+          【最終発表】<br>
+          　↓<br>
+          【スコア集計】
+      </li>
+  </div>
+  
+  <div class="section">
+    <h2>◆ 各発表におけるスコア📖</h2>
+    <ul>
+      <li>
+          発表毎の倍率<br>
+          【第一発表】/【第二発表】<br>
+          被り無し：±０<br>
+          一人被り：－２<br>
+          それ以上：－３<br>
+          【最終発表】<br>
+          被り無し：＋２<br>
+          一人被り：±０<br>
+          それ以上：－２<br>
+          <table>
+            <tr>
+              <th>モチーフ</th>
+              <th>第一発表</th>
+              <th>第二発表</th>
+              <th>最終発表</th>
+            </tr>
+            <tr>
+              <th>魔女</th>
+              <td>５ｐｔ</td>
+              <td>３ｐｔ</td>
+              <td>３ｐｔ</td>
+            </tr>
+            <tr>
+              <th>囚人</th>
+              <td>５ｐｔ</td>
+              <td>３ｐｔ</td>
+              <td>３ｐｔ</td>
+            </tr>
+            <tr>
+              <th>科学者</th>
+              <td>５ｐｔ</td>
+              <td>３ｐｔ</td>
+              <td>３ｐｔ</td>
+            </tr>
+            <tr>
+              <th>道化師</th>
+              <td>５ｐｔ</td>
+              <td>３ｐｔ</td>
+              <td>３ｐｔ</td>
+            </tr>
+            <tr>
+              <th>狼男</th>
+              <td>３ｐｔ</td>
+              <td>５ｐｔ</td>
+              <td>３ｐｔ</td>
+            </tr>
+            <tr>
+              <th>騎士</th>
+              <td>３ｐｔ</td>
+              <td>５ｐｔ</td>
+              <td>３ｐｔ</td>
+            </tr>
+            <tr>
+              <th>死神</th>
+              <td>３ｐｔ</td>
+              <td>５ｐｔ</td>
+              <td>３ｐｔ</td>
+            </tr>
+            <tr>
+              <th>悪魔</th>
+              <td>３ｐｔ</td>
+              <td>５ｐｔ</td>
+              <td>３ｐｔ</td>
+            </tr>
+            <tr>
+              <th>吸血鬼</th>
+              <td>３ｐｔ</td>
+              <td>５ｐｔ</td>
+              <td>３ｐｔ</td>
+            </tr>
+          </table>
+      </li>
+      <li>
+          スコアについての解説<br>
+          例えば第一発表において「魔女」が３名、「道化師」が１名、「死神」が２名、「吸血鬼」が１名だったとします。<br>
+          「魔女」は第一発表におけるスコアは５ｐｔですが、３名が選択してるため<br>
+          自分以外に「魔女」を選択した人が２人以上いる。状態になります。<br>
+          その為、「魔女」を選んだ人のスコアは－３ｐｔされ、２ｐｔになります。<br>
+          「道化師」は「魔女」と同じく第一発表におけるスコアは５ｐｔです。<br>
+          誰とも被っていない為、「道化師」を選んだ人のスコアは５ｐｔになります。<br>
+          「死神」は第一発表におけるスコアは３ｐｔですが、２名が選択しています。<br>
+          自分以外に「死神」を選択した人が１人だけいる。状態になります。<br>
+          その為、「死神」を選んだ人のスコアは－２ｐｔされ、１ｐｔになります。<br>
+          「吸血鬼」は「死神」と同じく第一発表におけるスコアは３ｐｔです。<br>
+          誰とも被っていない為、「吸血鬼」を選んだ人のスコアは３ｐｔになります。<br>
+      </li>
+
+  <div class="section">
+    <h2>◆ コスチュームテーマ🎃</h2>
+    <ul style="list-style: none; padding: 0; font-family: 'Segoe UI', sans-serif;">
+
+      <li style="margin-bottom: 2em; padding: 1em; border: 2px solid #ffb84d; border-radius: 12px; background: #5c3a2f;">
+        <strong style="font-size: 1.3em; color: #ffc14d;">魔女 🧙‍♀️</strong><br>
+        <img src="オルタード・フェルトハット.png" alt="オルタード・フェルトハット" style="width:75px; margin-top: 0.5em;"><br>
+        <span>ハロウィンっぽい感じの魔女や魔法使いで。<br>
+        黒魔が一番それっぽいだろうけど別にキャスター以外で表現したっていいんじゃないかな。<br>
+        シンプルながらミニオンやマウントで手を加えがいがあるジャンルだと思う。</span>
+      </li>
+
+      <li style="margin-bottom: 2em; padding: 1em; border: 2px solid #ffb84d; border-radius: 12px; background: #5c3a2f;">
+        <strong style="font-size: 1.3em; color: #ffe680;">囚人 ⛓️</strong><br>
+        <img src="プリズンパーティションドア.png" alt="プリズンパーティションドア" style="width:75px; margin-top: 0.5em;"><br>
+        <span>監獄にいるようなコスチューム。<br>
+        囚人服の再現ってFF14の防具であったかどうか自信がない。<br>
+        センスを問われるジャンルだと思う。(ハードル上げ)</span>
+      </li>
+
+      <li style="margin-bottom: 2em; padding: 1em; border: 2px solid #ffb84d; border-radius: 12px; background: #5c3a2f;">
+        <strong style="font-size: 1.3em; color: #ffb84d;">博士 🥼</strong><br>
+        <img src="ウェイクドクター・ホワイトコート.png" alt="ウェイクドクター・ホワイトコート" style="width:75px; margin-top: 0.5em;"><br>
+        <span>「博士」という言葉が正しいのかどうかよくわかってない。<br>
+        フランケンシュタインとか博士の名前らしいじゃん。<br>
+        闇医者とかマッドサイエンティスト的な方がしっくりくるかも。<br>
+        白衣さえ着てりゃそれっぽくなると思う。</span>
+      </li>
+
+      <li style="margin-bottom: 2em; padding: 1em; border: 2px solid #ffb84d; border-radius: 12px; background: #5c3a2f;">
+        <strong style="font-size: 1.3em; color: #ffd77f;">道化師 🤡</strong><br>
+        <img src="クラウンハット.png" alt="クラウンハット" style="width:75px; margin-top: 0.5em;"><br>
+        <span>ユールモアで見たような道化師や守護天節で見たような道化師とか。<br>
+        多分選択肢は結構狭めなモチーフな気がする。<br>
+        カララントやメイクとかで差をつける感じになるんじゃないかな。</span>
+      </li>
+
+      <li style="margin-bottom: 2em; padding: 1em; border: 2px solid #ffb84d; border-radius: 12px; background: #5c3a2f;">
+        <strong style="font-size: 1.3em; color: #ffb84d;">狼男 🐺</strong><br>
+        <img src="トルガル・パピー.png" alt="トルガル・パピー" style="width:75px; margin-top: 0.5em;"><br>
+        <span>男とか言ってますが、女性キャラもOKです。<br>
+        狼っぽい被り物をかぶってもよし。<br>
+        ケモ耳や尻尾を付けて狼と言い張ってもよし。<br>
+        別にウェアウルフそのものになれって言ってるわけではなく狼っぽい雰囲気があればなんでもよし。</span>
+      </li>
+
+      <li style="margin-bottom: 2em; padding: 1em; border: 2px solid #ffb84d; border-radius: 12px; background: #5c3a2f;">
+        <strong style="font-size: 1.3em; color: #ffe680;">騎士 🛡️</strong><br>
+        <img src="アダマンディフェンダーヘルム.png" alt="アダマンディフェンダーヘルム" style="width:75px; margin-top: 0.5em;"><br>
+        <span>騎士のどこがホラーやねんってなると思うけどリビングアーマーとかデュラハンをイメージした感じ。<br>
+        もちろん首は取れなくていい。<br>
+        全身鎧で極力素肌が見えないように作ればそれっぽく見えるんじゃないかと思う。</span>
+      </li>
+
+      <li style="margin-bottom: 2em; padding: 1em; border: 2px solid #ffb84d; border-radius: 12px; background: #5c3a2f;">
+        <strong style="font-size: 1.3em; color: #ffd77f;">死神 ☠️</strong><br>
+        <img src="ディープゴールド・ウォーサイズ.png" alt="ディープゴールド・ウォーサイズ" style="width:75px; margin-top: 0.5em;"><br>
+        <span>グリム・リーパーをモチーフにしたコスチューム。<br>
+        リーパーの独壇場かもしれないけどリーパー以外で表現出来たらユニークかも。<br>
+        リーパーのレムールを使用した状態をコスチュームと言い張るのは無しで。</span>
+      </li>
+
+      <li style="margin-bottom: 2em; padding: 1em; border: 2px solid #ffb84d; border-radius: 12px; background: #5c3a2f;">
+        <strong style="font-size: 1.3em; color: #ffc14d;">悪魔 😈</strong><br>
+        <img src="アークデーモンホーン.png" alt="アークデーモンホーン" style="width:75px; margin-top: 0.5em;"><br>
+        <span>角とか羽とかあるとそれっぽく見えるんじゃないか。<br>
+        下級悪魔っぽくするか、上級悪魔っぽくするか、はたまた魔王になるか。<br>
+        何となくだけど男女ともにアウラ・ゼラが似合いそう。</span>
+      </li>
+
+      <li style="margin-bottom: 2em; padding: 1em; border: 2px solid #ffb84d; border-radius: 12px; background: #5c3a2f;">
+        <strong style="font-size: 1.3em; color: #ffd77f;">吸血鬼 🧛</strong><br>
+        <img src="妖異の血.png" alt="妖異の血" style="width:75px; margin-top: 0.5em;"><br>
+        <span>ヴァンパイアをイメージしたコスチューム。<br>
+        マントがあるとそれっぽく見えるか。<br>
+        幻想薬無しで肌色とか自由に弄れたら幅広がったのになと思う。</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>◆ その他ルール 📜</h2>
+    <ul>
+      <li>
+          コスチュームの範囲について。<br>
+          防具やアクセサリーのミラプリについてはもちろん、<br>
+          武器・ﾌｧｯｼｮﾝｱｸｾｻﾘｰ・ﾌｪｲｽｱｸｾｻﾘｰ・髪型・メイク・ミニオン・マウントを含めてもOK！
+      </li>
+      <li>
+          発表のタイミングについて。<br>
+          第一発表、第二発表、最終発表、全て同時に行えるように、8人以下ならPTを組みカウントダウンで。<br>
+          9人以上の場合はET指定で同時にお着換えできるようにしましょう。
+      </li>
+      <li>
+          発表順の変更について<br>
+          第一発表の感じを見て、「あっ…これ第二と最終入れ替えた方がいいか…？」って思ったら入れ替えてOK。<br>
+          ただし、発表後に「あっ、やっぱ今の無しでやっぱりこっち…」ってのは勿論ダメ。
+      </li>
+    </ul>
+  </div>
+  
+  <div class="section">
+    <h2>◆ 個人評価のスクリーンショットについて 📸</h2>
+    <ul>
+      <li>
+          前置き<br>
+          今回の個人評価部門はいつものミラプリテーマに加えてGoogleフォームにてみんなの回答を貰う形式にします。<br>
+          今回は９部門。１部門につき100,000ギルの賞金を用意しています。<br>
+          選んだ３種類のコスチュームの部門にエントリーされ、最も得票数が高かった人がそのモチーフの優秀賞になります。<br>
+          ※例えば、「魔女」「囚人」「博士」を選んだ人はその３種類の部門にエントリーしたことになります。<br>
+          エントリー者が１名しかいなかった部門は問答無用でその人が優秀賞となります。<br>
+          ※誰とも被らなかったね凄いねってことで。<br>
+          エントリー者が０名だった部門は優秀賞無しってことでその部門の賞金も無し。ってことになります。<br>
+      </li>
+      <li>
+          本題<br>
+          Googleフォームで回答してもらう項目が非常に多くなる為、Googleフォームの質問自体にスクリーンショットを載せます。<br>
+          そのスクリーンショットをどう用意するかを考え中です。<br>
+          ①予め参加者が用意したコスチュームの渾身のスクリーンショットを３枚用意しておく。<br>
+          　それをイベント後にディスコードとかに貼っておいて貰ってそれを私が拾ってフォームに載せる形式。<br>
+          　<img src="ドアップサンプル.png" alt="ドアップサンプル" style="width:600px; margin-top: 0.5em;"><br>
+          ②予め参加者が用意したコスチュームに対してポートレートを作っておく。<br>
+          　当日各部門毎にPTを組んで制限解除で適当なコンテンツに入り、<br>
+          　開始画面でズラッと並ぶポートレートのスクリーンショットを撮り、それをフォームに載せる形式。<br>
+          　当日９回コンテンツに行く必要がありますが、編集の必要が無いので私がとても楽です。<br>
+          　※この形式を選んだ場合、必然的に３種類とも戦闘ジョブで作ってもらう事になります。<br>
+          　<img src="ポトレサンプル.png" alt="ポトレサンプル" style="width:600px; margin-top: 0.5em;"><br>
+          ③イベント当日、部門毎に並んでスクリーンショットを撮る。<br>
+          　場所は適当に決めるか、部門毎で場所に拘って撮るかは当日の時間次第。<br>
+          　その撮ったスクリーンショットをフォームに載せる形式。<br>
+          　<img src="集合写真サンプル.png" alt="集合写真サンプル" style="width:600px; margin-top: 0.5em;"><br>
+          ④イベント当日、Liaカメラマンが参加者x３枚の個人スクリーンショットを撮る。<br>
+          　ベテランカメラマンがみんなのスクリーンショットを撮りそれを私が拾ってフォームに載せる形式。<br>
+          　参加者が増えるほどカメラマンの負担と編集する私の負担が肥大化していきます。<br>
+          　※サンプル画像は①と同じ感じ<br>
+          ⑤事前用意したい人は事前用意し、めんどい人や自信ない人はLiaカメラマンに任せる。<br>
+          　①と④の案を混ぜたやつ。
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    function calculatePrize() {
+      const totalPrize = parseInt(document.getElementById('totalPrize').value, 10);
+      const participantCount = parseInt(document.getElementById('participantCount').value, 10);
+      const tableBody = document.getElementById('resultBody');
+      tableBody.innerHTML = '';
+
+      const patterns = [];
+
+      if ([4, 6, 8, 10, 12].includes(participantCount)) {
+        patterns.push({ winners: 2 });
+      } else if (participantCount === 9) {
+        patterns.push({ winners: 3 });
+      } else if ([5, 7, 11].includes(participantCount)) {
+        patterns.push({ winners: 1 });
+        patterns.push({ winners: 2 });
+      }
+
+      patterns.forEach(pattern => {
+        const losers = participantCount - pattern.winners;
+        const winnerShare = Math.floor((totalPrize * 0.7) / pattern.winners);
+        const loserShare = Math.floor((totalPrize * 0.1) / losers);
+
+        const row = `<tr>
+          <td>${pattern.winners}</td>
+          <td>${losers}</td>
+          <td>${winnerShare.toLocaleString()} ギル</td>
+          <td>${loserShare.toLocaleString()} ギル</td>
+        </tr>`;
+
+        tableBody.insertAdjacentHTML('beforeend', row);
+      });
+    }
+  </script>
+
+</body>
+</html>
